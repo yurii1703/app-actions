@@ -2,9 +2,10 @@ name: Reusable lint and test workflow
 
 on:
   workflow_call:
-    node-version:
-      required: true
-      type: number
+    inputs:
+      node-version:
+        required: true
+        type: number
 
 jobs:
   lint:
