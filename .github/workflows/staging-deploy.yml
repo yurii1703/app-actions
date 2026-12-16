@@ -24,11 +24,16 @@ jobs:
             - name: Init node modules
               run: echo "Installing dependencies" && npm ci
             - name: Build
-              run: echo "Building project" && npm run build
-            - name: Upload build artifacts
+              run: echo "Building clientproject" && npm run build
+            - name: Upload client build artifacts
               uses: actions/upload-artifact@v7
               with:
-                  name: build-artifacts
+                  name: build
                   path: dist
+            - name: Upload server artifacts
+              uses: actions/upload-artifact@v7
+              with:
+                  name: build
+                  path: server
 
 
