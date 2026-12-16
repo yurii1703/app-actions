@@ -1,0 +1,34 @@
+name: Staging deploy
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    lint-and-tests:
+        uses: ./.github/workflows/lint-test.yml
+        with:
+            node-version: 24
+    build:
+        name: Build
+        needs: lint-and-tests
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+            - name: Set up node
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+            - name: Init node modules
+              run: echo "Installing dependencies" && npm ci
+            - name: Build
+              run: echo "Building project" && npm run build
+            - name: Upload build artifacts
+              uses: actions/upload-artifact@v3
+              with:
+                  name: build-artifacts
+                  path: dist
+
+
