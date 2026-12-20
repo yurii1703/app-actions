@@ -10,3 +10,35 @@ jobs:
         uses: ./.github/workflows/lint-test.yml
         with:
             node-version: 24
+    build:
+        name: Build
+        needs: lint-and-tests
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+            - name: Set up node
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+            - name: Init node modules
+              run: echo "Installing dependencies" && npm ci
+            - name: Build
+              run: echo "Building clientproject" && npm run build
+            - name: Upload client and server artifacts
+              uses: actions/upload-artifact@v7
+              with:
+                  name: build   
+    deploy:
+        name: Deploy
+        needs: build
+        environment: My_test_env
+        runs-on: ubuntu-latest
+        steps:
+            - name: Download client and server artifacts
+              uses: actions/download-artifact@v7
+              with:
+                  name: build
+            - name: Display structure of downloaded files
+              run: ls -R
+                
