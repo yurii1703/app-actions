@@ -28,7 +28,10 @@ jobs:
             - name: Upload client and server artifacts
               uses: actions/upload-artifact@v7
               with:
-                  name: build   
+                  name: build  
+                  path: | 
+                    dist
+                    server 
     deploy:
         name: Deploy
         needs: build
