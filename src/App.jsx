@@ -18,6 +18,7 @@ import { ProgressRing } from './components/ProgressRing.jsx'
 import { TaskRow } from './components/TaskRow.jsx'
 import './App.css'
 
+// colours
 const colors = ['peach', 'lilac', 'mint', 'blue', 'yellow']
 const TODAY_LABEL = new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 
